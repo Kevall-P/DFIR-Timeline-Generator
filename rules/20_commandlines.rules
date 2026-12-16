@@ -1,0 +1,140 @@
+# Command-line / script content rules (process creation, PowerShell, services, tasks)
+#
+# Rule files use INI syntax. Each [section] is one rule. Full guide: rules/README.md
+# Regular expressions are written exactly as they are - no extra escaping, case-insensitive.
+
+[cmd-logclearcmd]
+sources = EVTX
+events = @process_and_script
+any_regex =
+    wevtutil(\.exe)?\s+(cl|clear-log)|clear-eventlog|remove-eventlog|clear-winevent
+tag = LogClearCmd
+severity = high
+
+[cmd-backupdestroy]
+sources = EVTX
+events = @process_and_script
+any_regex =
+    vssadmin(\.exe)?\s+delete\s+shadows|wmic[^|]*shadowcopy[^|]*delete|wbadmin(\.exe)?\s+delete|bcdedit[^|]*(recoveryenabled|bootstatuspolicy)|win32_shadowcopy[^|]*delete
+tag = BackupDestroy
+severity = high
+
+[cmd-accountchangecmd]
+sources = EVTX
+events = @process_and_script
+any_regex =
+    net1?(\.exe)?\s+user\s+\S+\s+\S+\s+/add|net1?(\.exe)?\s+localgroup\s+\"?(administrators|remote desktop users)\"?\s+\S+\s+/add|new-localuser|add-localgroupmember
+tag = AccountChangeCmd
+severity = high
+
+[cmd-recon]
+sources = EVTX
+events = @process_and_script
+any_regex =
+    net1?(\.exe)?\s+(view|group|accounts|share)\b|nltest|dsquery|adfind|quser|qwinsta|systeminfo|whoami\s+/(all|priv|groups)|arp\s+-a|get-adcomputer|get-aduser|get-netcomputer
+tag = Recon
+severity = normal
+
+[cmd-downloadcmd]
+sources = EVTX
+events = @process_and_script
+any_regex =
+    certutil[^|]*(urlcache|-decode|-encode)|bitsadmin[^|]*(/transfer|/addfile)|invoke-webrequest|\biwr\b|downloadstring|downloadfile|net\.webclient|start-bitstransfer|curl(\.exe)?\s+[^|]*http|wget\s+[^|]*http
+tag = DownloadCmd
+severity = normal
+
+[cmd-encodedpowershell]
+sources = EVTX
+events = @process_and_script
+any_regex =
+    -(enc|encodedcommand|ec)\s+[A-Za-z0-9+/=]{20,}|frombase64string
+tag = EncodedPowerShell
+severity = high
+
+[cmd-psevasionflags]
+sources = EVTX
+events = @process_and_script
+any_regex =
+    -(w|windowstyle)\s+hidden|-nop\b|-ep\s+bypass|executionpolicy\s+bypass
+tag = PSEvasionFlags
+severity = normal
+
+[cmd-persistencecmd]
+sources = EVTX
+events = @process_and_script
+any_regex =
+    schtasks(\.exe)?\s+/create|sc(\.exe)?\s+(\\\\\S+\s+)?create\b|reg(\.exe)?\s+add\s+[^|]*\\(run|runonce)\b|new-service|register-scheduledtask|new-scheduledtask
+tag = PersistenceCmd
+severity = high
+
+[cmd-defendertamper]
+sources = EVTX
+events = @process_and_script
+any_regex =
+    set-mppreference|add-mppreference[^|]*exclusion|disablerealtimemonitoring|sc(\.exe)?\s+(stop|config)\s+(windefend|sense|wdfilter)|\\windows defender\\exclusions
+tag = DefenderTamper
+severity = high
+
+[cmd-credentialdump]
+sources = EVTX
+events = @process_and_script
+any_regex =
+    sekurlsa|lsadump|procdump[^|]*lsass|comsvcs(\.dll)?[^|]*minidump|ntdsutil[^|]*ifm|reg(\.exe)?\s+save\s+hklm\\(sam|security|system)|invoke-mimikatz|out-minidump
+tag = CredentialDump
+severity = high
+
+[cmd-rdpenablecmd]
+sources = EVTX
+events = @process_and_script
+any_regex =
+    fdenytsconnections|netsh[^|]*(portopening|firewall add)[^|]*3389|enable-netfirewallrule[^|]*remote\s*desktop
+tag = RDPEnableCmd
+severity = normal
+
+[cmd-firewallchangecmd]
+sources = EVTX
+events = @process_and_script
+any_regex =
+    netsh(\.exe)?\s+(advfirewall|firewall)|new-netfirewallrule|set-netfirewallprofile[^|]*-enabled\s+false
+tag = FirewallChangeCmd
+severity = normal
+
+[cmd-remoteexeccmd]
+sources = EVTX
+events = @process_and_script
+any_regex =
+    winrs\b|wmic[^|]*/node|invoke-command|enter-pssession|invoke-wmimethod
+tag = RemoteExecCmd
+severity = high
+
+[cmd-softwareinstallcmd]
+sources = EVTX
+events = @process_and_script
+any_regex =
+    msiexec(\.exe)?\s+[^|]*(/i|/package)|winget(\.exe)?\s+install|choco(\.exe)?\s+install
+tag = SoftwareInstallCmd
+severity = normal
+
+[cmd-archivecreate]
+sources = EVTX
+events = @process_and_script
+any_regex =
+    (rar|7z|7za|winrar)(\.exe)?\s+a\s|compress-archive
+tag = ArchiveCreate
+severity = normal
+
+[cmd-lolbinabuse]
+sources = EVTX
+events = @process_and_script
+any_regex =
+    rundll32[^|]*(javascript:|comsvcs)|regsvr32[^|]*(/i:http|/s\s+/n\s+/u)|mshta[^|]*(http|vbscript|javascript)
+tag = LOLBinAbuse
+severity = high
+
+[cmd-antiforensicscmd]
+sources = EVTX
+events = @process_and_script
+any_regex =
+    cipher(\.exe)?\s+/w|sdelete
+tag = AntiForensicsCmd
+severity = high

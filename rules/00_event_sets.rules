@@ -1,0 +1,16 @@
+# Named lists of event-log events that other rules can reuse as @name
+#
+# Rule files use INI syntax. Each [section] is one rule. Full guide: rules/README.md
+# Regular expressions are written exactly as they are - no extra escaping, case-insensitive.
+
+[eventset:process_and_script]
+description = Events that carry a command line, script text, service image or task definition
+events =
+    microsoft-windows-powershell/operational:4103
+    microsoft-windows-powershell/operational:4104
+    microsoft-windows-sysmon/operational:1
+    microsoft-windows-taskscheduler/operational:106
+    security:4688
+    security:4697
+    security:4698
+    system:7045

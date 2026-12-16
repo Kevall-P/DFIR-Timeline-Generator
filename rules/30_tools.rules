@@ -1,0 +1,140 @@
+# Known tool names (whole-word style matching)
+#
+# Rule files use INI syntax. Each [section] is one rule. Full guide: rules/README.md
+# Regular expressions are written exactly as they are - no extra escaping, case-insensitive.
+
+[tool-credentialtool-commands]
+description = CredentialTool names in command lines and scripts
+sources = EVTX
+events = @process_and_script
+any_regex =
+    (?<![a-z])(?:mimikatz|lazagne|pwdump\d*|secretsdump|rubeus|sharpdump|nanodump|dumpert|procdump(?:64)?)(?![a-z])
+tag = CredentialTool
+severity = high
+
+[tool-credentialtool-files]
+description = CredentialTool names in file paths, executables and records
+sources = MFT, USN, RecycleBin, BrowserDownload, Prefetch, Amcache, AmcacheProg, ShimCache, SRUM, LNK, JumpList, WindowsTimeline, RegPlugin
+any_regex =
+    (?<![a-z])(?:mimikatz|lazagne|pwdump\d*|secretsdump|rubeus|sharpdump|nanodump|dumpert|procdump(?:64)?)(?![a-z])
+tag = CredentialTool
+severity = high
+
+[tool-c2indicator-commands]
+description = C2Indicator names in command lines and scripts
+sources = EVTX
+events = @process_and_script
+any_regex =
+    (?<![a-z])(?:cobaltstrike|meterpreter|sliver|havoc)(?![a-z])|beacon\.(?:exe|dll)
+tag = C2Indicator
+severity = high
+
+[tool-c2indicator-files]
+description = C2Indicator names in file paths, executables and records
+sources = MFT, USN, RecycleBin, BrowserDownload, Prefetch, Amcache, AmcacheProg, ShimCache, SRUM, LNK, JumpList, WindowsTimeline, RegPlugin
+any_regex =
+    (?<![a-z])(?:cobaltstrike|meterpreter|sliver|havoc)(?![a-z])|beacon\.(?:exe|dll)
+tag = C2Indicator
+severity = high
+
+[tool-offensivetool-commands]
+description = OffensiveTool names in command lines and scripts
+sources = EVTX
+events = @process_and_script
+any_regex =
+    (?<![a-z])(?:psexec(?:64)?|psexesvc|sharphound|bloodhound|crackmapexec|impacket|powersploit|powerview|invoke-obfuscation)(?![a-z])
+tag = OffensiveTool
+severity = high
+
+[tool-offensivetool-files]
+description = OffensiveTool names in file paths, executables and records
+sources = MFT, USN, RecycleBin, BrowserDownload, Prefetch, Amcache, AmcacheProg, ShimCache, SRUM, LNK, JumpList, WindowsTimeline, RegPlugin
+any_regex =
+    (?<![a-z])(?:psexec(?:64)?|psexesvc|sharphound|bloodhound|crackmapexec|impacket|powersploit|powerview|invoke-obfuscation)(?![a-z])
+tag = OffensiveTool
+severity = high
+
+[tool-scanningtool-commands]
+description = ScanningTool names in command lines and scripts
+sources = EVTX
+events = @process_and_script
+any_regex =
+    (?<![a-z])(?:nmap|masscan|netscan|advanced_ip_scanner|angryip|fscan)(?![a-z])
+tag = ScanningTool
+severity = normal
+
+[tool-scanningtool-files]
+description = ScanningTool names in file paths, executables and records
+sources = MFT, USN, RecycleBin, BrowserDownload, Prefetch, Amcache, AmcacheProg, ShimCache, SRUM, LNK, JumpList, WindowsTimeline, RegPlugin
+any_regex =
+    (?<![a-z])(?:nmap|masscan|netscan|advanced_ip_scanner|angryip|fscan)(?![a-z])
+tag = ScanningTool
+severity = normal
+
+[tool-tunnelingtool-commands]
+description = TunnelingTool names in command lines and scripts
+sources = EVTX
+events = @process_and_script
+any_regex =
+    (?<![a-z])(?:ngrok|chisel|plink|frpc|frps|cloudflared|ligolo(?:-ng)?)(?![a-z])
+tag = TunnelingTool
+severity = high
+
+[tool-tunnelingtool-files]
+description = TunnelingTool names in file paths, executables and records
+sources = MFT, USN, RecycleBin, BrowserDownload, Prefetch, Amcache, AmcacheProg, ShimCache, SRUM, LNK, JumpList, WindowsTimeline, RegPlugin
+any_regex =
+    (?<![a-z])(?:ngrok|chisel|plink|frpc|frps|cloudflared|ligolo(?:-ng)?)(?![a-z])
+tag = TunnelingTool
+severity = high
+
+[tool-exfiltool-commands]
+description = ExfilTool names in command lines and scripts
+sources = EVTX
+events = @process_and_script
+any_regex =
+    (?<![a-z])(?:rclone|megasync|megacmd|winscp|filezilla|pscp|cyberduck)(?![a-z])
+tag = ExfilTool
+severity = high
+
+[tool-exfiltool-files]
+description = ExfilTool names in file paths, executables and records
+sources = MFT, USN, RecycleBin, BrowserDownload, Prefetch, Amcache, AmcacheProg, ShimCache, SRUM, LNK, JumpList, WindowsTimeline, RegPlugin
+any_regex =
+    (?<![a-z])(?:rclone|megasync|megacmd|winscp|filezilla|pscp|cyberduck)(?![a-z])
+tag = ExfilTool
+severity = high
+
+[tool-remoteaccesstool-commands]
+description = RemoteAccessTool names in command lines and scripts
+sources = EVTX
+events = @process_and_script
+any_regex =
+    (?<![a-z])(?:anydesk|teamviewer|screenconnect|connectwise|splashtop|rustdesk|ultraviewer|logmein|atera|ammyy|supremo|tightvnc|ultravnc|realvnc|vncviewer|vncserver|radmin)(?![a-z])
+tag = RemoteAccessTool
+severity = high
+
+[tool-remoteaccesstool-files]
+description = RemoteAccessTool names in file paths, executables and records
+sources = MFT, USN, RecycleBin, BrowserDownload, Prefetch, Amcache, AmcacheProg, ShimCache, SRUM, LNK, JumpList, WindowsTimeline, RegPlugin
+any_regex =
+    (?<![a-z])(?:anydesk|teamviewer|screenconnect|connectwise|splashtop|rustdesk|ultraviewer|logmein|atera|ammyy|supremo|tightvnc|ultravnc|realvnc|vncviewer|vncserver|radmin)(?![a-z])
+tag = RemoteAccessTool
+severity = high
+
+[tool-ddostool-commands]
+description = DDoSTool names in command lines and scripts
+sources = EVTX
+events = @process_and_script
+any_regex =
+    (?<![a-z])(?:mhddos|slowloris|hping3?|loic|hoic|goldeneye)(?![a-z])
+tag = DDoSTool
+severity = high
+
+[tool-ddostool-files]
+description = DDoSTool names in file paths, executables and records
+sources = MFT, USN, RecycleBin, BrowserDownload, Prefetch, Amcache, AmcacheProg, ShimCache, SRUM, LNK, JumpList, WindowsTimeline, RegPlugin
+any_regex =
+    (?<![a-z])(?:mhddos|slowloris|hping3?|loic|hoic|goldeneye)(?![a-z])
+tag = DDoSTool
+severity = high

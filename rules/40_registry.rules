@@ -1,0 +1,307 @@
+# Registry rules (RECmd batch, RECmd plugin results, RegRipper TLN)
+#
+# Rule files use INI syntax. Each [section] is one rule. Full guide: rules/README.md
+# Regular expressions are written exactly as they are - no extra escaping, case-insensitive.
+
+[reg-persistence]
+sources = Registry, RegPlugin, RegRipper
+any_regex =
+    \\CurrentVersion\\Run|\\Winlogon\\(Shell|Userinit|Notify)|Image File Execution|\\Schedule\\TaskCache|AppInit_DLLs|AppCertDLLs|\\Active Setup\\Installed Components|\\Print\\Monitors|\\Netsh\b|Session Manager\\BootExecute|Browser Helper Objects|ShellServiceObjectDelayLoad|SilentProcessExit
+tag = Persistence
+severity = high
+
+[reg-rdp-outbound]
+sources = Registry, RegPlugin, RegRipper
+any_regex =
+    Terminal Server Client\\(Servers|Default)
+tag = RDP-Outbound
+severity = normal
+
+[reg-defenderexclusion]
+sources = Registry, RegPlugin, RegRipper
+any_regex =
+    Windows Defender\\Exclusions
+tag = DefenderExclusion
+severity = high
+
+[reg-rdp-enabled]
+sources = Registry, RegPlugin, RegRipper
+any_regex =
+    fDenyTSConnections
+tag = RDP-Enabled
+severity = high
+
+[reg-usb-device]
+sources = Registry, RegPlugin, RegRipper
+any_regex =
+    \\Enum\\(USBSTOR|USB)\\|MountedDevices|Windows Portable Devices\\Devices
+tag = USB-Device
+severity = normal
+
+[reg-userassist]
+sources = Registry, RegPlugin, RegRipper
+any_regex =
+    \\UserAssist\\
+tag = UserAssist
+severity = context
+
+[reg-bam]
+sources = Registry, RegPlugin, RegRipper
+any_regex =
+    \\(bam|dam)\\(State\\)?UserSettings|Background Activity Moderator
+tag = BAM
+severity = context
+
+[reg-recentdocs]
+sources = Registry, RegPlugin, RegRipper
+any_regex =
+    \\RecentDocs
+tag = RecentDocs
+severity = context
+
+[reg-typedpaths]
+sources = Registry, RegPlugin, RegRipper
+any_regex =
+    \\TypedPaths
+tag = TypedPaths
+severity = context
+
+[reg-wordwheelquery]
+sources = Registry, RegPlugin, RegRipper
+any_regex =
+    WordWheelQuery
+tag = WordWheelQuery
+severity = context
+
+[reg-runmru]
+sources = Registry, RegPlugin, RegRipper
+any_regex =
+    \\RunMRU
+tag = RunMRU
+severity = context
+
+[reg-opensavemru]
+sources = Registry, RegPlugin, RegRipper
+any_regex =
+    OpenSavePidlMRU|LastVisitedPidlMRU|\\ComDlg32
+tag = OpenSaveMRU
+severity = context
+
+[reg-networkprofile]
+sources = Registry, RegPlugin, RegRipper
+any_regex =
+    \\NetworkList\\(Profiles|Signatures)
+tag = NetworkProfile
+severity = context
+
+[reg-timezoneinfo]
+sources = Registry, RegPlugin, RegRipper
+any_regex =
+    \\TimeZoneInformation
+tag = TimeZoneInfo
+severity = context
+
+[reg-officetrustrecord]
+sources = Registry, RegPlugin, RegRipper
+any_regex =
+    \\Security\\Trusted Documents\\TrustRecords
+tag = OfficeTrustRecord
+severity = high
+
+[reg-wdigest-enabled]
+sources = Registry, RegPlugin, RegRipper
+any_regex =
+    WDigest.*UseLogonCredential
+tag = WDigest-Enabled
+severity = high
+
+[reg-lsa-tamper]
+sources = Registry, RegPlugin, RegRipper
+any_regex =
+    \\Control\\Lsa[^|]*(Notification Packages|Security Packages|RunAsPPL)
+tag = LSA-Tamper
+severity = high
+
+[reg-firewallrulechange]
+sources = Registry, RegPlugin, RegRipper
+any_regex =
+    \\FirewallPolicy\\FirewallRules
+tag = FirewallRuleChange
+severity = normal
+
+[reg-comhijack]
+sources = Registry, RegPlugin, RegRipper
+any_regex =
+    \\Software\\Classes\\CLSID\\\{[^}]+\}\\(InprocServer32|LocalServer32)
+tag = COMHijack?
+severity = normal
+
+[reg-softwareinstalled]
+sources = Registry, RegPlugin, RegRipper
+any_regex =
+    CurrentVersion\\Uninstall\\
+tag = SoftwareInstalled
+severity = normal
+
+[reg-defendertamper]
+sources = Registry, RegPlugin, RegRipper
+any_regex =
+    DisableAntiSpyware|DisableRealtimeMonitoring
+tag = DefenderTamper
+severity = high
+
+[plugin-usbstor]
+description = RECmd plugin result file results_usbstor.csv
+sources = RegPlugin
+file_regex =
+    ^results_(?:kroll_)?usbstor\.csv$
+tag = USB-Device
+severity = normal
+
+[plugin-usb]
+description = RECmd plugin result file results_usb.csv
+sources = RegPlugin
+file_regex =
+    ^results_(?:kroll_)?usb\.csv$
+tag = USB-Device
+severity = normal
+
+[plugin-mounteddevices]
+description = RECmd plugin result file results_mounteddevices.csv
+sources = RegPlugin
+file_regex =
+    ^results_(?:kroll_)?mounteddevices\.csv$
+tag = USB-Device
+severity = normal
+
+[plugin-windowsportabledevices]
+description = RECmd plugin result file results_windowsportabledevices.csv
+sources = RegPlugin
+file_regex =
+    ^results_(?:kroll_)?windowsportabledevices\.csv$
+tag = USB-Device
+severity = normal
+
+[plugin-deviceclasses]
+description = RECmd plugin result file results_deviceclasses.csv
+sources = RegPlugin
+file_regex =
+    ^results_(?:kroll_)?deviceclasses\.csv$
+tag = USB-Device
+severity = normal
+
+[plugin-bamdam]
+description = RECmd plugin result file results_bamdam.csv
+sources = RegPlugin
+file_regex =
+    ^results_(?:kroll_)?bamdam\.csv$
+tag = BAM
+severity = context
+
+[plugin-appcompat]
+description = RECmd plugin result file results_appcompat.csv
+sources = RegPlugin
+file_regex =
+    ^results_(?:kroll_)?appcompat\.csv$
+tag = AppCompatCache
+severity = context
+
+[plugin-services]
+description = RECmd plugin result file results_services.csv
+sources = RegPlugin
+file_regex =
+    ^results_(?:kroll_)?services\.csv$
+tag = ServiceKey
+severity = context
+
+[plugin-taskcache]
+description = RECmd plugin result file results_taskcache.csv
+sources = RegPlugin
+file_regex =
+    ^results_(?:kroll_)?taskcache\.csv$
+tag = SchedTaskKey
+severity = context
+
+[plugin-firewallrules]
+description = RECmd plugin result file results_firewallrules.csv
+sources = RegPlugin
+file_regex =
+    ^results_(?:kroll_)?firewallrules\.csv$
+tag = FirewallRule
+severity = context
+
+[plugin-knownnetworks]
+description = RECmd plugin result file results_knownnetworks.csv
+sources = RegPlugin
+file_regex =
+    ^results_(?:kroll_)?knownnetworks\.csv$
+tag = NetworkProfile
+severity = context
+
+[plugin-uninstall]
+description = RECmd plugin result file results_uninstall.csv
+sources = RegPlugin
+file_regex =
+    ^results_(?:kroll_)?uninstall\.csv$
+tag = SoftwareInstalled
+severity = normal
+
+[plugin-products]
+description = RECmd plugin result file results_products.csv
+sources = RegPlugin
+file_regex =
+    ^results_(?:kroll_)?products\.csv$
+tag = SoftwareInstalled
+severity = normal
+
+[plugin-useraccounts]
+description = RECmd plugin result file results_useraccounts.csv
+sources = RegPlugin
+file_regex =
+    ^results_(?:kroll_)?useraccounts\.csv$
+tag = LocalAccount
+severity = normal
+
+[plugin-profilelist]
+description = RECmd plugin result file results_profilelist.csv
+sources = RegPlugin
+file_regex =
+    ^results_(?:kroll_)?profilelist\.csv$
+tag = UserProfile
+severity = context
+
+[plugin-timezoneinfo]
+description = RECmd plugin result file results_timezoneinfo.csv
+sources = RegPlugin
+file_regex =
+    ^results_(?:kroll_)?timezoneinfo\.csv$
+tag = TimeZoneInfo
+severity = context
+
+[plugin-etw]
+description = RECmd plugin result file results_etw.csv
+sources = RegPlugin
+file_regex =
+    ^results_(?:kroll_)?etw\.csv$
+tag = ETW-Config
+severity = normal
+
+[registry-suspicious-service]
+description = Services key whose value looks suspicious
+sources = Registry
+object_regex =
+    \\services\\
+details_regex =
+    %comspec%|cmd(\.exe)?\s+/c|powershell|\\temp\\|\\users\\public\\|\\programdata\\[^\\]+\.exe|\\appdata\\
+tag = SuspService
+severity = high
+
+[plugin-services-suspicious]
+description = Services plugin row whose image path looks suspicious
+sources = RegPlugin
+file_regex =
+    ^results_(?:kroll_)?services\.csv$
+details_regex =
+    %comspec%|cmd(\.exe)?\s+/c|powershell|\\temp\\|\\users\\public\\|\\programdata\\[^\\]+\.exe|\\appdata\\
+tag = SuspService
+severity = high

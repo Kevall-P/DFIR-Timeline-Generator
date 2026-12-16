@@ -1,0 +1,156 @@
+# MFT / USN / browser / execution-artifact rules
+#
+# Rule files use INI syntax. Each [section] is one rule. Full guide: rules/README.md
+# Regular expressions are written exactly as they are - no extra escaping, case-insensitive.
+
+[mft-timestomp]
+description = $STANDARD_INFORMATION earlier than $FILE_NAME
+sources = MFT
+column.sifn = ^true$
+tag = Timestomp?
+severity = high
+
+[usn-deleted]
+sources = USN
+column.updatereasons = filedelete
+tag = Deleted
+severity = normal
+
+[exec-in-suspicious-path]
+description = Executable or script created in a suspicious folder
+sources = MFT, USN
+object_regex =
+    \.(exe|msi|ps1|bat|cmd|vbs|vbe|js|jse|jar|iso|img|lnk|dll|hta|scr|wsf|reg)$
+    \\(users\\[^\\]+\\(downloads|appdata\\local\\temp)|windows\\temp|users\\public|\$recycle\.bin)\\
+tag = ExecInSuspPath
+severity = normal
+
+[startup-folder]
+sources = MFT, USN
+object_regex =
+    \\Start Menu\\Programs\\Startup\\
+tag = StartupFolder
+severity = normal
+
+[scheduled-task-file]
+sources = MFT, USN
+object_regex =
+    \\Windows\\System32\\Tasks\\
+tag = SchedTaskFile
+severity = normal
+
+[recycle-bin-deleted]
+sources = RecycleBin
+tag = Deleted
+severity = normal
+
+[browser-fileshare]
+sources = Browser
+object_regex =
+    mega\.nz|anonfiles|pastebin|transfer\.sh|wetransfer|dropbox\.com|drive\.google|\.onion|ngrok|gofile|file\.io
+tag = FileShareSite
+severity = normal
+
+[browser-remote-access-site]
+sources = Browser
+object_regex =
+    anydesk\.com|teamviewer\.com|screenconnect\.com|splashtop\.com|rustdesk\.com|ultraviewer|logmein\.com|connectwise
+tag = RemoteAccessSite
+severity = normal
+
+[browser-local-file]
+description = Browser opened a local file
+sources = Browser
+object_regex =
+    ^file:///
+tag = LocalFileOpen
+severity = context
+
+[download-dangerous]
+sources = BrowserDownload
+column.dangertype = ^(?!0$).+$
+tag = DangerousDownload
+severity = high
+
+[download-executable]
+sources = BrowserDownload
+object_regex =
+    \.(exe|msi|ps1|bat|cmd|vbs|vbe|js|jse|jar|iso|img|lnk|dll|hta|scr|wsf|reg)$
+tag = ExecDownload
+severity = high
+
+[download-archive]
+sources = BrowserDownload
+object_regex =
+    \.(zip|rar|7z|tar|gz|tgz)$
+tag = ArchiveDownload
+severity = context
+
+[download-interrupted]
+sources = BrowserDownload
+column.state = ^[34]$
+tag = InterruptedDownload
+severity = context
+
+[download-fileshare]
+sources = BrowserDownload
+details_regex =
+    mega\.nz|anonfiles|pastebin|transfer\.sh|wetransfer|dropbox\.com|drive\.google|\.onion|ngrok|gofile|file\.io
+tag = FileShareSite
+severity = normal
+
+[exec-suspicious-path]
+description = Program that ran from a suspicious folder
+sources = Prefetch, Amcache, AmcacheProg, ShimCache, SRUM
+object_regex =
+    \\(users\\[^\\]+\\(downloads|appdata\\local\\temp)|windows\\temp|users\\public|\$recycle\.bin)\\
+tag = SuspPath
+severity = normal
+
+[exec-lolbin]
+description = Living-off-the-land binary executed
+sources = Prefetch, Amcache, AmcacheProg, ShimCache, SRUM
+object_regex =
+    \b(powershell|pwsh|cmd|wscript|cscript|mshta|rundll32|regsvr32|certutil|bitsadmin|wmic|schtasks|msbuild|installutil|psexec|psexesvc)\.exe
+tag = LOLBin
+severity = normal
+
+[amcache-program-installed]
+sources = AmcacheProg
+tag = SoftwareInstalled
+severity = normal
+
+[srum-high-upload]
+description = More than 100 MB sent by one application in a record
+sources = SRUM
+column_gt.bytessent = 104857600
+tag = HighUpload
+severity = high
+
+[lnk-suspicious-path]
+sources = LNK, JumpList
+object_regex =
+    \\(users\\[^\\]+\\(downloads|appdata\\local\\temp)|windows\\temp|users\\public|\$recycle\.bin)\\
+tag = SuspPath
+severity = normal
+
+[lnk-removable-media]
+sources = LNK, JumpList
+details_regex =
+    removable
+tag = RemovableMedia-File
+severity = normal
+
+[lnk-network-share]
+sources = LNK, JumpList
+object_regex =
+    ^\\\\
+tag = NetworkShare-File
+severity = normal
+
+[shellbag-external-or-network]
+sources = Shellbags
+object_regex =
+    ^\\\\|\\[E-Z]:\\
+tag = ExternalOrNetworkFolder?
+severity = normal

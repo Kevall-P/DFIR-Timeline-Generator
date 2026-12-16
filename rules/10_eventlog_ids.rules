@@ -1,0 +1,816 @@
+# Event log rules: channel + event ID (+ optional provider / content)
+#
+# Rule files use INI syntax. Each [section] is one rule. Full guide: rules/README.md
+# Regular expressions are written exactly as they are - no extra escaping, case-insensitive.
+
+[security-1102]
+sources = EVTX
+events = Security:1102
+provider_contains = eventlog
+tag = LogCleared
+severity = high
+
+[system-104]
+sources = EVTX
+events = System:104
+provider_contains = eventlog
+tag = LogCleared
+severity = high
+
+[security-1100]
+sources = EVTX
+events = Security:1100
+provider_contains = eventlog
+tag = EventLogStopped
+severity = high
+
+[security-4616]
+sources = EVTX
+events = Security:4616
+tag = SystemTimeChanged
+severity = normal
+
+[system-1]
+sources = EVTX
+events = System:1
+provider_contains = kernel-general
+tag = SystemTimeChanged
+severity = normal
+
+[security-4625]
+sources = EVTX
+events = Security:4625
+tag = FailedLogon
+severity = normal
+
+[security-4771]
+sources = EVTX
+events = Security:4771
+tag = FailedLogon
+severity = normal
+
+[security-4648]
+sources = EVTX
+events = Security:4648
+tag = ExplicitCredLogon
+severity = normal
+
+[security-4672]
+sources = EVTX
+events = Security:4672
+tag = SpecialPrivLogon
+severity = context
+
+[security-4776]
+sources = EVTX
+events = Security:4776
+tag = NTLMAuth
+severity = context
+
+[security-4768]
+sources = EVTX
+events = Security:4768
+tag = KerberosTicket
+severity = context
+
+[security-4769]
+sources = EVTX
+events = Security:4769
+tag = KerberosTicket
+severity = context
+
+[security-4800]
+sources = EVTX
+events = Security:4800
+tag = Workstation-Lock
+severity = context
+
+[security-4801]
+sources = EVTX
+events = Security:4801
+tag = Workstation-Lock
+severity = context
+
+[security-4798]
+sources = EVTX
+events = Security:4798
+tag = GroupEnumeration
+severity = context
+
+[security-4799]
+sources = EVTX
+events = Security:4799
+tag = GroupEnumeration
+severity = context
+
+[security-4778]
+sources = EVTX
+events = Security:4778
+tag = RDP-Reconnect
+severity = normal
+
+[security-4779]
+sources = EVTX
+events = Security:4779
+tag = RDP-Disconnect
+severity = normal
+
+[terminalservices-remoteconnectionmanager-1149]
+sources = EVTX
+events = microsoft-windows-terminalservices-remoteconnectionmanager/operational:1149
+tag = RDP-Auth
+severity = normal
+
+[terminalservices-localsessionmanager-21]
+sources = EVTX
+events = microsoft-windows-terminalservices-localsessionmanager/operational:21
+tag = RDP-SessionLogon
+severity = normal
+
+[terminalservices-localsessionmanager-22]
+sources = EVTX
+events = microsoft-windows-terminalservices-localsessionmanager/operational:22
+tag = RDP-ShellStart
+severity = context
+
+[terminalservices-localsessionmanager-23]
+sources = EVTX
+events = microsoft-windows-terminalservices-localsessionmanager/operational:23
+tag = RDP-SessionLogoff
+severity = context
+
+[terminalservices-localsessionmanager-24]
+sources = EVTX
+events = microsoft-windows-terminalservices-localsessionmanager/operational:24
+tag = RDP-SessionDisconnect
+severity = normal
+
+[terminalservices-localsessionmanager-25]
+sources = EVTX
+events = microsoft-windows-terminalservices-localsessionmanager/operational:25
+tag = RDP-SessionReconnect
+severity = normal
+
+[remotedesktopservices-rdpcorets-131]
+sources = EVTX
+events = microsoft-windows-remotedesktopservices-rdpcorets/operational:131
+tag = RDP-Inbound
+severity = normal
+
+[remotedesktopservices-rdpcorets-98]
+sources = EVTX
+events = microsoft-windows-remotedesktopservices-rdpcorets/operational:98
+tag = RDP-Inbound
+severity = normal
+
+[remotedesktopservices-rdpcorets-1102]
+sources = EVTX
+events = microsoft-windows-remotedesktopservices-rdpcorets/operational:1102
+tag = RDP-Inbound
+severity = normal
+
+[terminalservices-rdpclient-1024]
+sources = EVTX
+events = microsoft-windows-terminalservices-rdpclient/operational:1024
+tag = RDP-Outbound
+severity = normal
+
+[terminalservices-rdpclient-1102]
+sources = EVTX
+events = microsoft-windows-terminalservices-rdpclient/operational:1102
+tag = RDP-Outbound
+severity = normal
+
+[security-4720]
+sources = EVTX
+events = Security:4720
+tag = AccountCreated
+severity = high
+
+[security-4722]
+sources = EVTX
+events = Security:4722
+tag = AccountEnabled
+severity = normal
+
+[security-4723]
+sources = EVTX
+events = Security:4723
+tag = PasswordChange
+severity = normal
+
+[security-4724]
+sources = EVTX
+events = Security:4724
+tag = PasswordReset
+severity = normal
+
+[security-4725]
+sources = EVTX
+events = Security:4725
+tag = AccountDisabled
+severity = normal
+
+[security-4726]
+sources = EVTX
+events = Security:4726
+tag = AccountDeleted
+severity = normal
+
+[security-4738]
+sources = EVTX
+events = Security:4738
+tag = AccountModified
+severity = normal
+
+[security-4740]
+sources = EVTX
+events = Security:4740
+tag = AccountLockout
+severity = normal
+
+[security-4741]
+sources = EVTX
+events = Security:4741
+tag = ComputerAccountCreated
+severity = normal
+
+[security-4727]
+sources = EVTX
+events = Security:4727
+tag = GroupCreated
+severity = normal
+
+[security-4731]
+sources = EVTX
+events = Security:4731
+tag = GroupCreated
+severity = normal
+
+[security-4754]
+sources = EVTX
+events = Security:4754
+tag = GroupCreated
+severity = normal
+
+[security-4728]
+sources = EVTX
+events = Security:4728
+tag = AddedToGlobalGroup
+severity = normal
+
+[security-4732]
+sources = EVTX
+events = Security:4732
+tag = AddedToLocalGroup
+severity = normal
+
+[security-4756]
+sources = EVTX
+events = Security:4756
+tag = AddedToUniversalGroup
+severity = normal
+
+[security-4729]
+sources = EVTX
+events = Security:4729
+tag = RemovedFromGroup
+severity = normal
+
+[security-4733]
+sources = EVTX
+events = Security:4733
+tag = RemovedFromGroup
+severity = normal
+
+[security-4757]
+sources = EVTX
+events = Security:4757
+tag = RemovedFromGroup
+severity = normal
+
+[security-4697]
+sources = EVTX
+events = Security:4697
+tag = ServiceInstall
+severity = high
+
+[system-7045]
+sources = EVTX
+events = System:7045
+provider_contains = service control manager
+tag = ServiceInstall
+severity = high
+
+[system-7040]
+sources = EVTX
+events = System:7040
+provider_contains = service control manager
+tag = ServiceStartTypeChanged
+severity = normal
+
+[system-7034]
+sources = EVTX
+events = System:7034
+provider_contains = service control manager
+tag = ServiceCrashed
+severity = normal
+
+[system-7031]
+sources = EVTX
+events = System:7031
+provider_contains = service control manager
+tag = ServiceCrashed
+severity = normal
+
+[security-4698]
+sources = EVTX
+events = Security:4698
+tag = SchedTaskCreated
+severity = normal
+
+[security-4699]
+sources = EVTX
+events = Security:4699
+tag = SchedTaskDeleted
+severity = normal
+
+[security-4700]
+sources = EVTX
+events = Security:4700
+tag = SchedTaskChanged
+severity = normal
+
+[security-4701]
+sources = EVTX
+events = Security:4701
+tag = SchedTaskChanged
+severity = normal
+
+[security-4702]
+sources = EVTX
+events = Security:4702
+tag = SchedTaskChanged
+severity = normal
+
+[taskscheduler-106]
+sources = EVTX
+events = microsoft-windows-taskscheduler/operational:106
+tag = SchedTaskCreated
+severity = normal
+
+[taskscheduler-140]
+sources = EVTX
+events = microsoft-windows-taskscheduler/operational:140
+tag = SchedTaskChanged
+severity = normal
+
+[taskscheduler-141]
+sources = EVTX
+events = microsoft-windows-taskscheduler/operational:141
+tag = SchedTaskDeleted
+severity = normal
+
+[application-1033]
+sources = EVTX
+events = Application:1033
+provider_contains = msiinstaller
+tag = SoftwareInstalled
+severity = normal
+
+[application-11707]
+sources = EVTX
+events = Application:11707
+provider_contains = msiinstaller
+tag = SoftwareInstalled
+severity = normal
+
+[application-1034]
+sources = EVTX
+events = Application:1034
+provider_contains = msiinstaller
+tag = SoftwareRemoved
+severity = normal
+
+[application-11724]
+sources = EVTX
+events = Application:11724
+provider_contains = msiinstaller
+tag = SoftwareRemoved
+severity = normal
+
+[application-11708]
+sources = EVTX
+events = Application:11708
+provider_contains = msiinstaller
+tag = SoftwareInstallFailed
+severity = normal
+
+[system-20001]
+sources = EVTX
+events = System:20001
+provider_contains = userpnp
+tag = DriverInstalled
+severity = normal
+
+[system-20003]
+sources = EVTX
+events = System:20003
+provider_contains = userpnp
+tag = DriverInstalled
+severity = normal
+
+[windowsupdateclient-19]
+sources = EVTX
+events = microsoft-windows-windowsupdateclient/operational:19
+tag = WindowsUpdate
+severity = context
+
+[application-1000]
+sources = EVTX
+events = Application:1000
+tag = AppCrash
+severity = context
+
+[application-1002]
+sources = EVTX
+events = Application:1002
+tag = AppCrash
+severity = context
+
+[security-4719]
+sources = EVTX
+events = Security:4719
+tag = AuditPolicyChanged
+severity = high
+
+[security-4739]
+sources = EVTX
+events = Security:4739
+tag = DomainPolicyChanged
+severity = normal
+
+[security-4946]
+sources = EVTX
+events = Security:4946
+tag = FirewallRuleChange
+severity = normal
+
+[security-4947]
+sources = EVTX
+events = Security:4947
+tag = FirewallRuleChange
+severity = normal
+
+[security-4948]
+sources = EVTX
+events = Security:4948
+tag = FirewallRuleChange
+severity = normal
+
+[windows-firewall-with-advanced-security-2004]
+sources = EVTX
+events = microsoft-windows-windows firewall with advanced security/firewall:2004
+tag = FirewallRuleChange
+severity = normal
+
+[windows-firewall-with-advanced-security-2005]
+sources = EVTX
+events = microsoft-windows-windows firewall with advanced security/firewall:2005
+tag = FirewallRuleChange
+severity = normal
+
+[windows-firewall-with-advanced-security-2006]
+sources = EVTX
+events = microsoft-windows-windows firewall with advanced security/firewall:2006
+tag = FirewallRuleChange
+severity = normal
+
+[security-5140]
+sources = EVTX
+events = Security:5140
+tag = NetworkShareAccess
+severity = context
+
+[security-5142]
+sources = EVTX
+events = Security:5142
+tag = ShareCreated
+severity = normal
+
+[security-5144]
+sources = EVTX
+events = Security:5144
+tag = ShareDeleted
+severity = normal
+
+[security-6416]
+sources = EVTX
+events = Security:6416
+tag = USB-Connected
+severity = normal
+
+[driverframeworks-usermode-2003]
+sources = EVTX
+events = microsoft-windows-driverframeworks-usermode/operational:2003
+tag = USB-Connected
+severity = normal
+
+[driverframeworks-usermode-2100]
+sources = EVTX
+events = microsoft-windows-driverframeworks-usermode/operational:2100
+tag = USB-Connected
+severity = normal
+
+[windows-defender-1116]
+sources = EVTX
+events = microsoft-windows-windows defender/operational:1116
+tag = DefenderDetection
+severity = high
+
+[windows-defender-1117]
+sources = EVTX
+events = microsoft-windows-windows defender/operational:1117
+tag = DefenderAction
+severity = normal
+
+[windows-defender-1121]
+sources = EVTX
+events = microsoft-windows-windows defender/operational:1121
+tag = ASRBlock
+severity = normal
+
+[windows-defender-5001]
+sources = EVTX
+events = microsoft-windows-windows defender/operational:5001
+tag = DefenderDisabled
+severity = high
+
+[windows-defender-5010]
+sources = EVTX
+events = microsoft-windows-windows defender/operational:5010
+tag = DefenderDisabled
+severity = high
+
+[windows-defender-5012]
+sources = EVTX
+events = microsoft-windows-windows defender/operational:5012
+tag = DefenderDisabled
+severity = high
+
+[windows-defender-5007]
+sources = EVTX
+events = microsoft-windows-windows defender/operational:5007
+tag = DefenderConfigChanged
+severity = normal
+
+[applocker-8004]
+sources = EVTX
+events = microsoft-windows-applocker/exe and dll:8004
+tag = AppLockerBlock
+severity = normal
+
+[applocker-8003]
+sources = EVTX
+events = microsoft-windows-applocker/exe and dll:8003
+tag = AppLockerAudit
+severity = normal
+
+[security-4688]
+sources = EVTX
+events = Security:4688
+tag = ProcessCreate
+severity = context
+
+[powershell-4104]
+sources = EVTX
+events = microsoft-windows-powershell/operational:4104
+tag = PS-ScriptBlock
+severity = context
+
+[sysmon-1]
+sources = EVTX
+events = microsoft-windows-sysmon/operational:1
+tag = Sysmon-ProcessCreate
+severity = context
+
+[sysmon-3]
+sources = EVTX
+events = microsoft-windows-sysmon/operational:3
+tag = Sysmon-Network
+severity = context
+
+[sysmon-8]
+sources = EVTX
+events = microsoft-windows-sysmon/operational:8
+tag = RemoteThreadInjection
+severity = high
+
+[sysmon-19]
+sources = EVTX
+events = microsoft-windows-sysmon/operational:19
+tag = WMI-Persistence
+severity = high
+
+[sysmon-20]
+sources = EVTX
+events = microsoft-windows-sysmon/operational:20
+tag = WMI-Persistence
+severity = high
+
+[sysmon-21]
+sources = EVTX
+events = microsoft-windows-sysmon/operational:21
+tag = WMI-Persistence
+severity = high
+
+[sysmon-25]
+sources = EVTX
+events = microsoft-windows-sysmon/operational:25
+tag = ProcessTampering
+severity = high
+
+[wmi-activity-5861]
+sources = EVTX
+events = microsoft-windows-wmi-activity/operational:5861
+tag = WMI-Persistence
+severity = high
+
+[wmi-activity-5860]
+sources = EVTX
+events = microsoft-windows-wmi-activity/operational:5860
+tag = WMI-Subscription
+severity = normal
+
+[winrm-6]
+sources = EVTX
+events = microsoft-windows-winrm/operational:6
+tag = WinRM-Activity
+severity = normal
+
+[winrm-91]
+sources = EVTX
+events = microsoft-windows-winrm/operational:91
+tag = WinRM-Activity
+severity = normal
+
+[winrm-169]
+sources = EVTX
+events = microsoft-windows-winrm/operational:169
+tag = WinRM-Activity
+severity = normal
+
+[bits-client-3]
+sources = EVTX
+events = microsoft-windows-bits-client/operational:3
+tag = BITS-Job
+severity = normal
+
+[bits-client-59]
+sources = EVTX
+events = microsoft-windows-bits-client/operational:59
+tag = BITS-Job
+severity = normal
+
+[system-1074]
+sources = EVTX
+events = System:1074
+provider_contains = user32
+tag = ShutdownInitiated
+severity = normal
+
+[system-6005]
+sources = EVTX
+events = System:6005
+provider_contains = eventlog
+tag = SystemStartup
+severity = context
+
+[system-6006]
+sources = EVTX
+events = System:6006
+provider_contains = eventlog
+tag = SystemShutdown
+severity = context
+
+[system-6008]
+sources = EVTX
+events = System:6008
+provider_contains = eventlog
+tag = UnexpectedShutdown
+severity = normal
+
+[system-41]
+sources = EVTX
+events = System:41
+provider_contains = kernel-power
+tag = UnexpectedReboot
+severity = normal
+
+[logon-type-2]
+description = Successful logon with this LogonType
+sources = EVTX
+events = Security:4624
+details_regex =
+    LogonType\W*2(?!\d)
+tag = Logon-Interactive
+severity = context
+
+[logon-type-3]
+description = Successful logon with this LogonType
+sources = EVTX
+events = Security:4624
+details_regex =
+    LogonType\W*3(?!\d)
+tag = Logon-Network
+severity = context
+
+[logon-type-7]
+description = Successful logon with this LogonType
+sources = EVTX
+events = Security:4624
+details_regex =
+    LogonType\W*7(?!\d)
+tag = Logon-Unlock
+severity = context
+
+[logon-type-8]
+description = Successful logon with this LogonType
+sources = EVTX
+events = Security:4624
+details_regex =
+    LogonType\W*8(?!\d)
+tag = Logon-NetworkCleartext
+severity = normal
+
+[logon-type-9]
+description = Successful logon with this LogonType
+sources = EVTX
+events = Security:4624
+details_regex =
+    LogonType\W*9(?!\d)
+tag = Logon-NewCredentials
+severity = normal
+
+[logon-type-10]
+description = Successful logon with this LogonType
+sources = EVTX
+events = Security:4624
+details_regex =
+    LogonType\W*10(?!\d)
+tag = Logon-RDP
+severity = normal
+
+[logon-type-11]
+description = Successful logon with this LogonType
+sources = EVTX
+events = Security:4624
+details_regex =
+    LogonType\W*11(?!\d)
+tag = Logon-CachedInteractive
+severity = normal
+
+[failed-logon-rdp]
+description = Failed logon with LogonType 10 (RDP)
+sources = EVTX
+events = Security:4625
+details_regex =
+    LogonType\W*10(?!\d)
+tag = FailedLogon-RDP
+severity = normal
+
+[priv-group-change]
+description = Member added to a privileged group
+sources = EVTX
+events = Security:4728, Security:4732, Security:4756
+any_regex =
+    administrators|domain admins|enterprise admins|schema admins|remote desktop users|backup operators
+tag = PrivGroupChange
+severity = high
+
+[suspicious-service-image]
+description = New service whose image path looks suspicious
+sources = EVTX
+events = System:7045, Security:4697
+any_regex =
+    %comspec%|cmd(\.exe)?\s+/c|powershell|\\temp\\|\\users\\public\\|\\programdata\\[^\\]+\.exe|\\appdata\\
+tag = SuspService
+severity = high
+
+[lsass-access]
+description = Process access event that mentions lsass
+sources = EVTX
+events = microsoft-windows-sysmon/operational:10
+any_regex =
+    lsass
+tag = LsassAccess
+severity = high
+
+[defender-exclusion]
+description = Defender configuration change that touches exclusions
+sources = EVTX
+events = microsoft-windows-windows defender/operational:5007
+any_regex =
+    exclusions
+tag = DefenderExclusion
+severity = high

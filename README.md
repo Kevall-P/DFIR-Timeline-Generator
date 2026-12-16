@@ -852,7 +852,6 @@ rules/              tagging rules (plain text) + rules/README.md (how to write t
 AmcacheParser, AppCompatCacheParser, JLECmd, LECmd, SBECmd, SrumECmd, RBCmd, RECmd, WxTCmd), RegRipper (Harlan Carvey),
 BrowsingHistoryView (NirSoft). Respect each tool's own license.
 
-**License.** _Choose a license before publishing (for example MIT or Apache-2.0) and add a `LICENSE` file._
 
 ---
 

@@ -5,7 +5,7 @@ interactive viewer.
 
 | | |
 |---|---|
-| **Input** | CSV / timeline output from parsers such as [WAP](https://github.com/SanketBaraiya/WAP), Eric Zimmerman's tools, RECmd |
+| **Input** | CSV output from parsers such as [WAP](https://github.com/SanketBaraiya/WAP), Eric Zimmerman's tools, RECmd |
 | **Output** | `timeline.csv`, `timeline_tagged.csv` and a web viewer |
 | **Needs** | Python 3.8+ (standard library only, nothing to install). Tested on Python 3.12 |
 | **Runs on** | Windows and Linux (macOS should work but is untested) |

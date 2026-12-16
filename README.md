@@ -9,7 +9,7 @@ interactive viewer.
 | **Output** | `timeline.csv`, `timeline_tagged.csv` and a web viewer |
 | **Needs** | Python 3.8+ (standard library only, nothing to install). Tested on Python 3.12 |
 | **Runs on** | Windows and Linux (macOS should work but is untested) |
-
+![Dashboard Preview](Image/Preview.png)
 ## Contents
 
 1. [What it does (and does not do)](#1-what-it-does-and-does-not-do)
@@ -93,7 +93,7 @@ python dfir_timeline.py "C:\case01\WAP_Extraction_collection\Results" -o C:\case
 ```
 
 At the end it prints a summary and a **Skipped** list. Read both: skipped files were **not** added to the timeline.
-
+![Command Example](Image/Command-Example.png)
 ### Step 3 - Review it
 
 ```powershell
